@@ -1,0 +1,36 @@
+/* ============================================
+   STYLES GLOBAUX
+   Réinitialisation et styles de base
+   ============================================ */
+
+/* Réinitialisation de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body - Background gris foncé et couleurs de base */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #1a1a1a; /* Fond gris foncé */
+  color: #ffffff; /* Texte blanc */
+  line-height: 1.6;
+}
+
+/* Configuration de base pour HTML et Body */
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* Évite le scroll horizontal */
+}
+
+/* Smooth scrolling pour la navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Amélioration du scroll sur iOS */
+body {
+  -webkit-overflow-scrolling: touch;
+}

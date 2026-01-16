@@ -1,0 +1,247 @@
+/* ============================================
+   NAVBAR - Barre de navigation fixe
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(26, 26, 26, 0.95); /* Fond gris foncé */
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.3); /* Bordure violette */
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* Logo Portfolio */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff; /* Texte blanc */
+  text-decoration: none;
+  transition: color 0.3s ease;
+  z-index: 1003;
+  cursor: pointer;
+  position: relative;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+}
+
+.logo:hover {
+  color: #a855f7; /* Mauve au hover */
+}
+
+/* ============================================
+   MENU DE NAVIGATION
+   ============================================ */
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+/* Liens de navigation */
+.nav-link {
+  color: #ffffff; /* Texte blanc */
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+/* Ligne de soulignement animée avec dégradé mauve */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #a855f7; /* Mauve au hover */
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Ligne se déploie au hover */
+}
+
+/* ============================================
+   MENU HAMBURGER - Mobile uniquement
+   ============================================ */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1001;
+  position: relative;
+}
+
+.hamburger::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #a855f7, #ec4899);
+  transition: width 0.3s ease;
+}
+
+.hamburger:hover::after {
+  width: 80%;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: #ffffff; /* Barres blanches */
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Animation du hamburger en X */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ============================================
+   RESPONSIVE - TABLETTES (max 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 1rem 1.5rem;
+  }
+
+  /* Afficher le hamburger sur mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  .logo {
+    transition: opacity 0.3s ease;
+  }
+
+  /* Menu mobile slide depuis la droite */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Caché par défaut */
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.98);
+    width: 100%;
+    max-width: 300px;
+    height: 100vh;
+    padding: 5rem 2rem 2rem;
+    gap: 2rem;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 15px rgba(168, 85, 247, 0.3); /* Ombre mauve */
+    z-index: 1000;
+  }
+
+  /* Menu ouvert */
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: 1.2rem;
+    padding: 0.5rem 0;
+    display: block;
+  }
+
+  .nav-link::after {
+    bottom: 0;
+    left: 0;
+  }
+
+  /* Afficher le trait au hover sur mobile aussi */
+  .nav-link:hover::after {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - SMARTPHONES (max 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .nav-container {
+    padding: 1rem;
+  }
+}
+
+/* ============================================
+   ZONES TACTILES - Appareils tactiles
+   Optimisation pour iOS et Android
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Zone de toucher minimum de 44px pour iOS */
+  .nav-link {
+    padding: 0.75rem 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hamburger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .logo {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
